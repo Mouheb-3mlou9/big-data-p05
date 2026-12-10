@@ -29,6 +29,8 @@ target/
 
 # Exports du dashboard : CONSERVÉS pour Streamlit Community Cloud
 # (petits fichiers Parquet, ~3 Mo, nécessaires à l'application)
+# Fichiers de contrôle Spark ignorés
+dashboard/data/**/*.crc
 
 # Logs et résultats de runs
 logs/
