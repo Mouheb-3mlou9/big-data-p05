@@ -1,0 +1,15 @@
+{"parent_asin":"B0TOY0001","asin":"A1","rating":5.0,"text":"Quiet motor, quiet motor!","title":"Works","timestamp":1673740800,"verified_purchase":true,"helpful_vote":3,"user_id":"U_FAKE_1"}
+{"parent_asin":"B0TOY0001","asin":"A1","rating":2.0,"text":"Noise, noise... loud.","title":"Loud","timestamp":1674172800,"verified_purchase":true,"helpful_vote":0,"user_id":"U_FAKE_2"}
+{"parent_asin":"B0TOY0001","asin":"A1","rating":3.0,"text":"Not quiet.","title":"Average","timestamp":1675555200,"verified_purchase":false,"helpful_vote":1,"user_id":"U_FAKE_3"}
+{"parent_asin":"B0TOY0001","asin":"A1","rating":5.0,"text":"Delivery fast, quiet.","title":"Fast","timestamp":1675987200,"verified_purchase":true,"helpful_vote":2,"user_id":"U_FAKE_4"}
+{"parent_asin":"B0TOY0001","asin":"A1","rating":5.0,"text":"Quiet motor, quiet motor!","title":"Works","timestamp":1673740800,"verified_purchase":true,"helpful_vote":3,"user_id":"U_FAKE_1"}
+{"parent_asin":"B0TOY0002","asin":"A2","rating":4.0,"text":"Noise, loud motor.","title":"Okay","timestamp":1676160000,"verified_purchase":true,"helpful_vote":0,"user_id":"U_FAKE_5"}
+{"parent_asin":"B0TOY0002","asin":"A2","rating":1.0,"text":"Ice maker broken.","title":"Broken","timestamp":1677628800,"verified_purchase":true,"helpful_vote":5,"user_id":"U_FAKE_6"}
+{"parent_asin":"B0TOY0002","asin":"A2","rating":5.0,"text":"Quiet quiet.","title":"Good","timestamp":1677715200,"verified_purchase":false,"helpful_vote":1,"user_id":"U_FAKE_7"}
+{"parent_asin":"B0TOY0003","asin":"A3","rating":4.0,"text":"Very good.","title":"Good","timestamp":1677801600,"verified_purchase":true,"helpful_vote":0,"user_id":"U_FAKE_8"}
+{"parent_asin":"B0TOY0003","asin":"A3","rating":2.0,"text":"Not good.","title":"No","timestamp":1677888000,"verified_purchase":true,"helpful_vote":0,"user_id":"U_FAKE_9"}
+{"parent_asin":"B0TOY0003","asin":"A3","rating":7.0,"text":"Note impossible.","title":"Invalid","timestamp":1677888100,"verified_purchase":true,"helpful_vote":0,"user_id":"U_FAKE_10"}
+{"parent_asin":"B0TOY0003","asin":"A3","rating":4.0,"text":"   ","title":"Empty text","timestamp":1677888200,"verified_purchase":true,"helpful_vote":0,"user_id":"U_FAKE_11"}
+{"parent_asin":"B0TOY0004","asin":"A4","rating":4.0,"text":"Bad timestamp.","title":"Bad date","timestamp":12,"verified_purchase":true,"helpful_vote":0,"user_id":"U_FAKE_12"}
+{"parent_asin":"","asin":"A5","rating":4.0,"text":"No product id.","title":"No id","timestamp":1677888300,"verified_purchase":true,"helpful_vote":0,"user_id":"U_FAKE_13"}
+{"parent_asin":"B0TOY0005","asin":"A6","rating":4.0,"text":"cut json line

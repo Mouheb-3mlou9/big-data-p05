@@ -1,0 +1,39 @@
+# Outils locaux (non versionnés)
+tools/
+
+# Archive Hadoop téléchargée par scripts/fetch_hadoop.sh (~350 Mo)
+docker/hadoop/*.tar.gz
+docker/hadoop/*.sha512
+
+# Données brutes et dérivées (volumineuses, non versionnées)
+data/raw/
+data/silver/
+data/prep/
+data/tmp/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Java / Maven
+target/
+*.class
+*.jar
+!docker/**/*.jar
+
+# Secrets locaux (ne jamais publier)
+.env
+*.env
+.streamlit/secrets.toml
+
+# Exports du dashboard : CONSERVÉS pour Streamlit Community Cloud
+# (petits fichiers Parquet, ~3 Mo, nécessaires à l'application)
+
+# Logs et résultats de runs
+logs/
+benchmarks/runs/
+
+# Divers
+.DS_Store
+Thumbs.db

@@ -1,0 +1,41 @@
+# P05 — Environnement local : HDFS + YARN (Hadoop 3.3.6) et Spark 3.5.1 + Iceberg 1.6.1
+# Démarrage : docker compose up -d --build
+name: p05
+
+services:
+  hadoop:
+    build: ./docker/hadoop
+    image: p05/hadoop:3.3.6
+    container_name: p05-hadoop
+    hostname: hadoop
+    ports:
+      - "9000:9000"    # HDFS RPC
+      - "9870:9870"    # HDFS NameNode UI
+      - "9864:9864"    # HDFS DataNode UI
+      - "8088:8088"    # YARN ResourceManager UI
+      - "19888:19888"  # JobHistory UI
+      - "10020:10020"  # JobHistory RPC
+    volumes:
+      - hadoop_data:/p05/hdfs
+      - ./:/project
+    mem_limit: 5g
+    restart: unless-stopped
+
+  spark:
+    build: ./docker/spark
+    image: p05/spark:3.5.1
+    container_name: p05-spark
+    hostname: spark
+    depends_on:
+      - hadoop
+    entrypoint: ["/bin/bash", "-c"]
+    command: ["sleep infinity"]
+    ports:
+      - "4040:4040"    # Spark UI (jobs spark-sql)
+    volumes:
+      - ./:/project
+    mem_limit: 4g
+    restart: unless-stopped
+
+volumes:
+  hadoop_data:

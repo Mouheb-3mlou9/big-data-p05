@@ -1,0 +1,26 @@
+{
+  "run_id": "demo",
+  "created_utc": "2026-12-10T21:21:00Z",
+  "purpose": "Preuve de reproductibilite : pipeline complet relance par scripts/run_all.sh sur un nouveau run",
+  "dataset": "Amazon Reviews 2023 - Appliances (McAuley Lab)",
+  "selection": {"method": "sha256(parent_asin) mod 10000 < 100", "sample_per10k": 100},
+  "nlp_config": "nlp_config_v1",
+  "cluster": "Hadoop 3.3.6, YARN pseudo-distribue (Docker), 1 DataNode, 1 NodeManager, 2 reduceurs",
+  "machine": "Windows 11, 16 Go RAM, 12 processeurs logiques",
+  "input": {"lines_read": 2128605, "reviews": 30963, "products": 1055, "tokens_total": 563117,
+            "prep_seconds": 15.7, "tokens_tsv_bytes": 5044315,
+            "rejects": {"json_invalid": 0, "missing_parent_asin": 0, "invalid_rating": 0,
+                        "invalid_timestamp": 0, "empty_text": 0, "duplicate": 0, "no_tokens_left": 0}},
+  "jobs": {
+    "mr1": {"duration_ms": 19655, "pairs": 153857, "tokens_emitted": 563117, "malformed_lines": 0},
+    "mr2": {"duration_ms": 20615, "rows": 153857, "terms": 17844, "df_above_n": 0, "non_finite": 0},
+    "mr3": {"duration_ms": 19595, "months": 8257, "inconsistent": 0, "out_of_range": 0}
+  },
+  "outputs_bytes": {"mr1_product_tf": 3093460, "mr2_product_tfidf": 5730632, "mr3_product_month": 540787},
+  "iceberg_checks": {
+    "p05.gold.product_terms": {"source": 153857, "table": 153857, "status": "OK"},
+    "p05.gold.product_month_metrics": {"source": 8257, "table": 8257, "status": "OK"},
+    "p05.silver.reviews": {"source": 30963, "table": 30963, "status": "OK"}
+  },
+  "note": "Run de demonstration execute par bash scripts/run_all.sh demo 100, puis retire des tables apres verification pour garder dev et validation comme lots de reference."
+}
