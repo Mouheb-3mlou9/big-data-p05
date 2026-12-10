@@ -5,6 +5,8 @@ Projet Big Data (Mastère 1 IA & DS) : Amazon Reviews 2023 (catégorie *Applianc
 > **État au 10/12/2026 : pipeline complet exécuté sur les données réelles.**
 > 2 128 605 avis ingérés, deux lots calculés (dev 2 %, validation 10 %), tables Iceberg alimentées, 5 requêtes SQL validées, dashboard opérationnel, pipeline rejouable en une commande (`scripts/run_all.sh`).
 
+> **Application en ligne :** https://big-data-p05-grbrso2x5cjquxz6dcmchy.streamlit.app/
+
 ## Documents
 
 | Document | Contenu |
