@@ -102,7 +102,7 @@ categories = sorted(c for c in run_products["main_category"].dropna().unique() i
 seuil = st.sidebar.slider(
     "Avis minimum pour interpréter",
     min_value=0, max_value=100, value=dl.SEUIL_FAIBLE, step=5,
-    help="Seuil pédagogique : sous 20 avis, les indicateurs sont fragiles.",
+    help="Seuil pédagogique (20 par défaut) : sous ce nombre d'avis, les indicateurs sont fragiles. Il filtre la liste des produits et pilote les alertes, les mois sous seuil et le meilleur mois.",
 )
 
 choix_categories = st.sidebar.multiselect(
@@ -168,7 +168,7 @@ if len(p_months) > 1:
 else:
     p_months_view = p_months
 
-faible = int(produit["nb_reviews"]) < dl.SEUIL_FAIBLE
+faible = int(produit["nb_reviews"]) < seuil
 
 # N du TF-IDF : absent si le run n'a aucun terme (on n'invente pas la valeur).
 n_tfidf = terms.loc[terms["run_id"] == run_id, "n_products"].max()
@@ -195,7 +195,7 @@ with haut:
            dl.fmt_note(produit["rating_avg"]), produit["first_month"], produit["last_month"])
     )
     if faible:
-        badges += '<span class="p05-badge warn">moins de %d avis</span>' % dl.SEUIL_FAIBLE
+        badges += '<span class="p05-badge warn">moins de %d avis</span>' % seuil
     st.markdown(badges, unsafe_allow_html=True)
 with droit:
     st.markdown(
@@ -207,7 +207,7 @@ if faible:
     st.warning(
         "Ce produit a %s avis, sous le seuil de %d. Les termes et les variations mensuelles "
         "sont instables : ne tire aucune conclusion générale." % (
-            dl.fmt_int(produit["nb_reviews"]), dl.SEUIL_FAIBLE)
+            dl.fmt_int(produit["nb_reviews"]), seuil)
     )
 
 # --------------------------------------------------------------------------
@@ -222,8 +222,8 @@ c3.markdown(card("Note moyenne", dl.fmt_note(
     run_all["rating_avg"].mul(run_all["nb_reviews"]).sum() / run_all["nb_reviews"].sum()),
     "pondérée par le volume"), unsafe_allow_html=True)
 c4.markdown(card("Produits sous seuil",
-                 dl.fmt_int((run_all["nb_reviews"] < dl.SEUIL_FAIBLE).sum()),
-                 "moins de %d avis" % dl.SEUIL_FAIBLE), unsafe_allow_html=True)
+                 dl.fmt_int((run_all["nb_reviews"] < seuil).sum()),
+                 "moins de %d avis" % seuil), unsafe_allow_html=True)
 
 st.divider()
 
@@ -309,7 +309,7 @@ else:
     fig4.add_trace(
         go.Bar(
             x=p_months_view["month"], y=p_months_view["n_reviews"], name="Nombre d'avis",
-            marker_color=[ORANGE if n < dl.SEUIL_FAIBLE else "#cfd9e6"
+            marker_color=[ORANGE if n < seuil else "#cfd9e6"
                           for n in p_months_view["n_reviews"]],
             hovertemplate="%{x}<br>%{y} avis<extra></extra>",
         ),
@@ -334,7 +334,7 @@ else:
     st.plotly_chart(fig4, width="stretch")
     st.caption(
         "Barres orange = mois sous %d avis, donc peu fiables. Un mois absent de l'axe n'a "
-        "aucun avis : ce n'est pas une note de 0." % dl.SEUIL_FAIBLE
+        "aucun avis : ce n'est pas une note de 0." % seuil
     )
 
 # Stats de la période
@@ -343,11 +343,11 @@ if not periode.empty:
     a, b, c = st.columns(3)
     a.markdown(card("Avis sur la période", dl.fmt_int(periode["n_reviews"].sum()),
                     "%d mois affichés" % len(periode)), unsafe_allow_html=True)
-    b.markdown(card("Mois sous seuil", dl.fmt_int((periode["n_reviews"] < dl.SEUIL_FAIBLE).sum()),
-                    "moins de %d avis" % dl.SEUIL_FAIBLE), unsafe_allow_html=True)
+    b.markdown(card("Mois sous seuil", dl.fmt_int((periode["n_reviews"] < seuil).sum()),
+                    "moins de %d avis" % seuil), unsafe_allow_html=True)
     # On ne compare que des mois lisibles : un mois à 5 avis ne peut pas être
     # « le meilleur » sans le dire. S'il n'y en a aucun, l'indicatif est affiché.
-    robustes = periode[periode["n_reviews"] >= dl.SEUIL_FAIBLE]
+    robustes = periode[periode["n_reviews"] >= seuil]
     meilleur = (robustes if not robustes.empty else periode).loc[
         (robustes if not robustes.empty else periode)["rating_avg"].idxmax()]
     c.markdown(card("Meilleur mois" if not robustes.empty else "Meilleur mois (indicatif)",
@@ -367,7 +367,7 @@ with st.expander("Détail mensuel (tableau)"):
             "month", "n_reviews", "rating_avg", "low", "neutral", "high",
             "frac_low", "frac_neutral", "frac_high", "variation"]].copy()
         tableau["alerte"] = tableau["n_reviews"].apply(
-            lambda n: "effectif faible" if n < dl.SEUIL_FAIBLE else "ok")
+            lambda n: "effectif faible" if n < seuil else "ok")
         st.dataframe(
             tableau.rename(columns={
                 "month": "mois", "n_reviews": "avis", "rating_avg": "note moyenne",
